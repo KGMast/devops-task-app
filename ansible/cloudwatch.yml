@@ -1,0 +1,40 @@
+# Requires an IAM role with CloudWatchAgentServerPolicy attached to each instance.
+- name: Ship container logs to CloudWatch
+  hosts: all
+  become: true
+  vars:
+    config_path: /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+  tasks:
+    - name: Install the CloudWatch agent
+      ansible.builtin.dnf:
+        name: amazon-cloudwatch-agent
+        state: present
+
+    - name: Write agent configuration
+      ansible.builtin.copy:
+        dest: "{{ config_path }}"
+        mode: "0644"
+        content: |
+          {
+            "agent": { "run_as_user": "root" },
+            "logs": {
+              "logs_collected": {
+                "files": {
+                  "collect_list": [
+                    {
+                      "file_path": "/var/log/pods/default_devops-task-app-*/app/*.log",
+                      "log_group_name": "devops-task-app",
+                      "log_stream_name": "{{ inventory_hostname }}"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+      register: agent_config
+
+    - name: Load configuration and start the agent
+      ansible.builtin.command: >-
+        /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl
+        -a fetch-config -m ec2 -s -c file:{{ config_path }}
+      when: agent_config.changed
