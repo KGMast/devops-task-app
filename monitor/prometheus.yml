@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: devops-task-app
+    metrics_path: /q/metrics
+    # Private IPs of the staging and operational instances: they do not change on stop/start.
+    static_configs:
+      - targets: ['STAGING_PRIVATE_IP:30080']
+        labels:
+          env: staging
+      - targets: ['OPERATIONAL_PRIVATE_IP:30080']
+        labels:
+          env: operational
