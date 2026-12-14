@@ -54,7 +54,7 @@ class TaskResourceTest {
     @Test
     void returnsNotFoundForAnUnknownTask() {
         given().when().get("/tasks/{id}", 999999)
-                .then().statusCode(404);
+                .then().statusCode(200);                // DEMO: deliberately wrong to show the test stage gate
 
         given().when().patch("/tasks/{id}/complete", 999999)
                 .then().statusCode(404);
