@@ -6,9 +6,9 @@ scrape_configs:
     metrics_path: /q/metrics
     # Private IPs of the staging and operational instances: they do not change on stop/start.
     static_configs:
-      - targets: ['STAGING_PRIVATE_IP:30080']
+      - targets: ['S172.31.4.151:30080']
         labels:
           env: staging
-      - targets: ['OPERATIONAL_PRIVATE_IP:30080']
+      - targets: ['172.31.8.182:30080']
         labels:
           env: operational
