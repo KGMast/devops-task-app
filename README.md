@@ -163,3 +163,5 @@ ansible-playbook -i ansible/inventory.ini ansible/deploy.yml --limit staging \
  
 Prometheus scrapes `/q/metrics` from both hosts over their private IPs, and Grafana shows request rate,
 5xx errors and response time. See `monitor/`.
+
+//Adding a line to test change going through pipeline for video.
